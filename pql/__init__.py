@@ -28,7 +28,7 @@ def pipe(func):
 
 
 def _parse_value(parser, value):
-    if isinstance(value, str) or isinstance(value, unicode):
+    if isinstance(value, str):  # Remove unicode check - Python 3.12 only has str
         return parser.parse(value)
     elif isinstance(value, int):
         return value
